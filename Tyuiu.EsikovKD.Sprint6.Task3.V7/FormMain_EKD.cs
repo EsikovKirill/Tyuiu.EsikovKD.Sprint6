@@ -147,7 +147,7 @@ namespace Tyuiu.EsikovKD.Sprint6.Task3.V7
 
         private void buttonHelp_EKD_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Спринт 6, таск 3, вариант 7\nВыполнил: Есиков К. Д., группа ИБКСб-26-1\nСортировка строк матрицы 5 на 5 по возрастанию в четвертом столбце", "О программе", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Спринт 6, таск 3, вариант 7\nВыполнил: Есиков К. Д., группа ИБКСб-26-1\nСортировка по возрастанию значений в четвертом столбце матрицы 5 на 5", "О программе", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

@@ -22,12 +22,9 @@ namespace Tyuiu.EsikovKD.Sprint6.Task3.V7.Lib
                 {
                     if (res[k, sortColumn] > res[k + 1, sortColumn])
                     {
-                        for (int j = 0; j < columns; j++)
-                        {
-                            int temp = res[k, j];
-                            res[k, j] = res[k + 1, j];
-                            res[k + 1, j] = temp;
-                        }
+                        int temp = res[k, sortColumn];
+                        res[k, sortColumn] = res[k + 1, sortColumn];
+                        res[k + 1, sortColumn] = temp;
                     }
                 }
             }
