@@ -4,7 +4,7 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10.Lib
 {
     public class DataService : ISprint6Task7V10
     {
-        public int[,] LoadMatrix(string path)
+        public int[,] ReadMatrix(string path)
         {
             string[] lines = File.ReadAllLines(path);
             List<string[]> rows = new List<string[]>();
@@ -35,13 +35,15 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10.Lib
             return matrix;
         }
 
-        public int[,] GetMatrix(string path)
+        public int[,] LoadMatrix(string path)
         {
-            int[,] matrix = LoadMatrix(path);
+            int[,] matrix = ReadMatrix(path);
+            int rowCount = matrix.GetLength(0);
+            int columnCount = matrix.GetLength(1);
             int rowIndex = 4;
-            if (rowIndex < matrix.GetLength(0))
+            if (rowIndex < rowCount)
             {
-                for (int j = 0; j < matrix.GetLength(1); j++)
+                for (int j = 0; j < columnCount; j++)
                 {
                     if (matrix[rowIndex, j] >= 5 && matrix[rowIndex, j] <= 10)
                     {
@@ -50,6 +52,11 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10.Lib
                 }
             }
             return matrix;
+        }
+
+        public int[,] GetMatrix(string path)
+        {
+            return LoadMatrix(path);
         }
     }
 }

@@ -190,7 +190,7 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10
                 try
                 {
                     openFilePath = openFileDialogData_EKD.FileName;
-                    FillGrid(dataGridViewIn_EKD, ds.LoadMatrix(openFilePath));
+                    FillGrid(dataGridViewIn_EKD, ds.ReadMatrix(openFilePath));
                     dataGridViewOut_EKD.Rows.Clear();
                     dataGridViewOut_EKD.Columns.Clear();
                     resultMatrix = null;
