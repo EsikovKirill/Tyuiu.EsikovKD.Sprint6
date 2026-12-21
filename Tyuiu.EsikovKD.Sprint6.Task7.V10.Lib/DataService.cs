@@ -4,7 +4,7 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10.Lib
 {
     public class DataService : ISprint6Task7V10
     {
-        public int[,] ReadMatrix(string path)
+        private int[,] ReadMatrix(string path)
         {
             string[] lines = File.ReadAllLines(path);
             List<string[]> rows = new List<string[]>();

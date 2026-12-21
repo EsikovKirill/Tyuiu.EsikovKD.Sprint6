@@ -183,6 +183,35 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10
             splitContainerMain_EKD.SplitterDistance = splitContainerMain_EKD.Width / 2;
         }
 
+        private static int[,] ReadRawMatrix(string path)
+        {
+            List<string[]> rows = new List<string[]>();
+            foreach (string line in File.ReadAllLines(path))
+            {
+                if (line.Trim().Length > 0)
+                {
+                    rows.Add(line.Trim().Split(';'));
+                }
+            }
+            int columnCount = 0;
+            foreach (string[] row in rows)
+            {
+                if (row.Length > columnCount)
+                {
+                    columnCount = row.Length;
+                }
+            }
+            int[,] matrix = new int[rows.Count, columnCount];
+            for (int i = 0; i < rows.Count; i++)
+            {
+                for (int j = 0; j < rows[i].Length; j++)
+                {
+                    matrix[i, j] = int.Parse(rows[i][j].Trim());
+                }
+            }
+            return matrix;
+        }
+
         private void toolStripButtonOpenFile_EKD_Click(object sender, EventArgs e)
         {
             if (openFileDialogData_EKD.ShowDialog() == DialogResult.OK)
@@ -190,7 +219,7 @@ namespace Tyuiu.EsikovKD.Sprint6.Task7.V10
                 try
                 {
                     openFilePath = openFileDialogData_EKD.FileName;
-                    FillGrid(dataGridViewIn_EKD, ds.ReadMatrix(openFilePath));
+                    FillGrid(dataGridViewIn_EKD, ReadRawMatrix(openFilePath));
                     dataGridViewOut_EKD.Rows.Clear();
                     dataGridViewOut_EKD.Columns.Clear();
                     resultMatrix = null;
